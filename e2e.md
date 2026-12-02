@@ -21,7 +21,7 @@
 | `scripts/e2e/ai-gm-check.mjs` | AI GMを1クライアントで通す。答えの非公開、質問への回答、失敗の通知・順番待ち・取り消し・再試行、解答3種、結果画面、スマホ幅の横あふれ | `mock-ask-doors.mjs` に向ける |
 | `scripts/e2e/ai-live-ui.mjs` | 本物のASKで、テーマごとにAI GMが決めた答えを画面から読んで一覧にする。質問を2つ送って返答を読み、ラウンドを中止して公開された答えを読む。テーマ省略時はスクリプトに書かれた8件とテーマ指定なし2件。合っているかは人が出力と画像で判断する | 本物のASK設定 |
 | `scripts/e2e/entry-shot.mjs` | 入室前の画面のタイトルを幅違い (320/360/390/1280px) で撮り、はみ出しを調べる | 特になし |
-| `scripts/e2e/howto-shots.mjs` | アプリ内の遊び方 (`client/src/HowTo*.tsx`) に載せる画面を、itoと10の扉それぞれ3クライアントで進めて撮り、ffmpeg (libwebp) でwebpへ変換する。引数は `<base URL> [出力dir]` で、出力先の既定は `client/public/howto`。他のスクリプトと違い、`PASS` / `FAIL` は出さない。撮り直したらUIやルールの変更と一緒に画像もcommitする | 特になし (クライアントをビルド済みで起動する) |
+| `scripts/e2e/howto-shots.mjs` | アプリ内の遊び方 (`client/src/HowTo*.tsx`) に載せる画面を、itoと10の扉それぞれ3クライアントで進めて撮り、ffmpeg (libwebp) でwebpへ変換する。引数は `<base URL> [出力dir]` で、出力先の既定は `client/public/howto`。他のスクリプトと違い、`PASS` / `FAIL` は出さない。撮り直したらUIやルールの変更と一緒に画像もcommitする。「概要と勝ち方」の図解 (`client/public/howto/*-diagram.webp`) は撮影ではなくCodexで作り、このスクリプトは作らず上書きもしない (作り直しは`scripts/e2e/README.md`の「遊び方の図解を作り直す」) | 特になし (クライアントをビルド済みで起動する) |
 | `scripts/e2e/mock-ask.mjs` | ASK APIの簡易モック。1.5秒待ってから固定のお題5件を返す | (モック) |
 | `scripts/e2e/mock-ask-doors.mjs` | 10の扉のAI GM用のASKモック | (モック) |
 
