@@ -45,7 +45,9 @@ AIを使う機能は2つある。どちらもASK APIへ問い合わせる。設�
 
 ## 呼出の仕組み
 
-`askChat(template, userInput, model)` が1回ごとに新しい `chatId` で問い合わせる。会話履歴は持たない (`server/ai.ts`)。
+`askChat(template, userInput, { model, signal, tag })` が1回ごとに新しい `chatId` で問い合わせる。会話履歴は持たない (`server/ai.ts`)。
+
+- `tag: { room, kind }` を渡すと、遊んだ内容の記録 (`GAME_LOG_DIR`) へ `ai:call` を1件書く (`kind`、`model`、`ms`、`ok`、`userInput`、`response`)。system prompt (`template`) は残さない。
 
 - `template` はsystem prompt、`userInput` は利用者由来のデータとして分けて渡す。
 - 応答は1行1JSONのストリームで、`add_message_token` を連結し、`replace_message` で本文を置き換える。ASKは終端のイベントを送らないので、接続が閉じるまでに届いた分を本文とする (`readAnswer`)。
@@ -91,7 +93,7 @@ AIを使う機能は2つある。どちらもASK APIへ問い合わせる。設�
 
 - 1回の問い合わせは30秒でタイムアウトする (`TIMEOUT_MS`、`AbortController`)。超えると `ASK API timed out`。
 - HTTPエラーは、本文の先頭を読んで `ASK API returned <status>: ...` にする。本文は200字までで、キーそのものとキーらしき文字列を `***` に伏せてから切る。巨大な本文は読み切らない。
-- ログに出す文字列も、トークンやキーらしき文字列を伏せる (`maskSecrets`)。
+- ログに出す文字列も、トークンやキーらしき文字列を伏せる (`maskSecrets`)。遊んだ内容の記録の `userInput`・`response` は伏せずにそのまま残す (記事に使うため。#172)。
 
 ## 失敗時のフォールバック
 
